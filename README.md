@@ -16,4 +16,11 @@ I build tools that help people plan their next step, whether that’s a day out 
 
 ### GitHub Stats
 
-<img width="100%" alt="GitHub contributions and streaks for nqthai37" src="https://streak-stats.demolab.com?user=nqthai37&hide_border=true&background=111B39&stroke=394772&ring=86EFDA&fire=FFAD89&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=86EFDA&sideLabels=D2DEFD&dates=B8C4E5&border_radius=14" />
+<img width="49%" alt="GitHub contributions and streaks for nqthai37" src="https://streak-stats.demolab.com?user=nqthai37&hide_border=true&background=111B39&stroke=394772&ring=86EFDA&fire=FFAD89&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=86EFDA&sideLabels=D2DEFD&dates=B8C4E5&border_radius=14" /> <img width="49%" alt="Top Languages by code size in public non-fork repositories" src="https://raw.githubusercontent.com/nqthai37/nqthai37/profile-assets/languages.svg" />
+
+### Contribution Snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nqthai37/nqthai37/profile-assets/snake-dark.svg" />
+  <img width="100%" alt="Animated snake collecting squares from my GitHub contribution calendar" src="https://raw.githubusercontent.com/nqthai37/nqthai37/profile-assets/snake.svg" />
+</picture>
