@@ -1,0 +1,83 @@
+name: Profile visuals
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 17 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile.yml']
+permissions:
+  contents: write
+concurrency: profile-visuals
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Animate the public contribution calendar
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: nqthai37
+          outputs: |
+            dist/snake.svg?color_snake=%236E55D9&color_dots=%23e9edf6,%2394e8d5,%2341bea9,%23208591,%23263366
+            dist/snake-dark.svg?color_snake=%23FFAD89&color_dots=%231b2541,%23324768,%23208488,%2341bea9,%2386efda
+      - name: Count language bytes across public non-fork repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from collections import Counter
+          from html import escape
+          import json, subprocess
+          from pathlib import Path
+          query = '''query($endCursor:String) {
+            user(login:"nqthai37") {
+              repositories(first:50,after:$endCursor,privacy:PUBLIC,isFork:false,ownerAffiliations:[OWNER]) {
+                pageInfo { hasNextPage endCursor }
+                nodes { languages(first:100,orderBy:{field:SIZE,direction:DESC}) { edges { size node { name } } } }
+              }
+            }
+          }'''
+          pages = json.loads(subprocess.check_output(['gh','api','graphql','--paginate','--slurp','-f','query='+query]))
+          counts = Counter()
+          for page in pages:
+              for repo in page['data']['user']['repositories']['nodes']:
+                  for edge in repo['languages']['edges']:
+                      counts[edge['node']['name']] += edge['size']
+          total = sum(counts.values())
+          assert total > 0
+          rows = counts.most_common(5)
+          if len(counts)>5: rows.append(('Other',total-sum(n for _,n in rows)))
+          colors = ['#86efda','#9daaff','#ffad89','#72c7ff','#ecc1ff','#8896b7']
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195">',
+                 '<rect width="495" height="195" rx="14" fill="#111b39"/>',
+                 '<g font-family="Arial,sans-serif" fill="#fff"><text x="24" y="34" font-size="19" font-weight="bold" fill="#86efda">Top Languages</text>',
+                 '<text x="471" y="33" text-anchor="end" font-size="12" fill="#b8c4e5">Public repos · by bytes</text>']
+          start = 24
+          for i,(name,n) in enumerate(rows):
+              c = colors[i]
+              w = 447*n/total
+              x,y = 30+230*(i%2),99+34*(i//2)
+              svg.append(f'<rect x="{start}" y="53" width="{w}" height="12" fill="{c}"/><circle cx="{x}" cy="{y-5}" r="5" fill="{c}"/>')
+              svg.append(f'<text x="{x+13}" y="{y}" font-size="15">{escape(name)}</text><text x="{x+210}" y="{y}" text-anchor="end" font-size="15" fill="#d2defd">{n/total:.1%}</text>')
+              start += w
+          Path('dist/languages.svg').write_text(''.join(svg)+'</g></svg>')
+          PY
+      - name: Publish only the three generated SVGs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh auth setup-git
+          git init -q -b profile-assets publish
+          cd publish
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code --heads origin profile-assets; then
+            git fetch --depth=1 origin profile-assets
+            git checkout -B profile-assets FETCH_HEAD
+          fi
+          cp ../dist/{snake,snake-dark,languages}.svg .
+          git add snake.svg snake-dark.svg languages.svg
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh profile visuals'
+          git push origin HEAD:profile-assets
