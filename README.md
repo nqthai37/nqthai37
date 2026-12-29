@@ -1,16 +1,15 @@
-## Hi there 👋
+![Hi, I’m Tahi. Web development and applied AI.](./tahi.svg)
 
-<!--
-**nqthai37/nqthai37** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I build tools that help people plan their next step, whether that’s a day out in Ho Chi Minh City or a study session before the TOEIC exam.
 
-Here are some ideas to get you started:
+### Selected projects
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+| Project | What it does | Built with |
+| :--- | :--- | :--- |
+| [**Wandora**](https://github.com/nqthai37/Wandora) | Turns a group’s travel plans into a day-by-day itinerary and budget for Ho Chi Minh City. | TypeScript, Gemini, Leaflet |
+| [**ScoreLeaf**](https://github.com/nqthai37/Score-Leaf) | Builds a 4, 8 or 12-week TOEIC study plan and brings mistakes back for review. [Try it ↗](https://scoreleaf.vercel.app/) | Next.js, React, Supabase |
+| [**Ares’s Adventure**](https://github.com/nqthai37/Ares-s-adventure) | Visualizes how search algorithms like BFS, DFS and A* explore the same puzzle. | Python |
+
+### Languages & tools
+
+`TypeScript` `Python` `C++` `React` `Next.js` `PostgreSQL` `Supabase`
